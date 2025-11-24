@@ -6,12 +6,16 @@ export const dataContext = createContext()
 function UserContext({children}){
   const [input,setInput] = useState("")
   const [cate,setCate] = useState(food_items)
+  const [toggle,setToggle] = useState(false)
+  
   const data ={
     input,
     setInput,
     cate,
-    setCate
-    
+    setCate,
+    toggle,
+    setToggle,
+  
   }
   return(
     <dataContext.Provider value={data}>

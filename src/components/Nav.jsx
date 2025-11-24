@@ -5,11 +5,12 @@ import { FaSearch } from "react-icons/fa";
 import {useState,useContext,useEffect} from 'react'
 import {dataContext} from "../Context/UserContext"
 import {food_items} from "../food.js"
+import {useSelector} from "react-redux"
 function Nav(){
+  let items = useSelector(state=>state.cart)
   
-  const [toggle,setToggle] = useState(false)
   const [isSelected,setIsSelected] = useState(null)
-  let {input,setInput,cate,setCate} = useContext(dataContext)
+  let {input,setInput,cate,setCate,toggle,setToggle} = useContext(dataContext)
   
   function handleClick(index){
     setIsSelected(index)
@@ -24,34 +25,13 @@ function Nav(){
     }
   },[input])
     
-    function handleToggleCross(){
-      setToggle(false)
-    }
-    function handleToggle(){
+    
+  function handleToggle(){
       setToggle(true)
     }
-    
-  
   return(
     <>
-      <div className="z-50 bg-[rgba(0,0,0,0.7)] w-full h-full fixed duration-500"
-      style={{
-        opacity:toggle ? 1 : 0,
-        visibility: toggle ? "visible" : "hidden"
-      }}
-      >
-        
-        <div className="bg-white h-full w-[300px] p-5 duration-500 fixed"
-        style={{
-          left:toggle ? "0%" : "-100%"
-        }}
-        >
-          <div className="w-full flex justify-end">
-          <ImCross onClick={handleToggleCross}/>
-          </div>
-          
-        </div>
-      </div>
+      
       <div className="w-full h-[100px] z-0">
         <div className="flex items-center justify-around h-full [&>*]:shadow-lg">
           <div className="bg-white w-[60px] h-[60px] text-[40px] rounded-lg text-green-600 flex items-center justify-center hover:bg-green-400 duration-300" onClick={()=>handleClick(1)}
@@ -84,7 +64,7 @@ function Nav(){
            
             <span className="absolute top-0 right-2 text-[17px] font-bold"
           
-          >0</span><IoBagHandleSharp
+          >{items.length}</span><IoBagHandleSharp
           
           />
           
