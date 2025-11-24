@@ -41,7 +41,7 @@ function Nav(){
             
           }}
           ><MdFastfood/></div>
-          <form className="flex h-[60px] w-[200px] sm:w-[600px] px-4 gap-3 items-center bg-white rounded-lg"
+          <form className="flex h-[60px] w-[200px] sm:w-[900px] px-4 gap-3 items-center bg-white rounded-lg"
           onSubmit={(e)=>e.preventDefault()}>
             <FaSearch className="text-green-600" 
             

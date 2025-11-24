@@ -32,7 +32,7 @@ function Food_Items_Card({image,name,category,type,quantity,price,id}){
           <div>{type}</div>
           </div>
         </div>
-        <button className="mt-1 bg-green-500 rounded-lg px-2 py-2 w-[100%] font-bold " 
+        <button className="mt-1 bg-green-500 rounded-lg px-2 py-2 w-[100%] font-bold hover:bg-green-600  cursor-pointer" 
         onClick={AddItem}
         >Add to cart</button>
       </div>

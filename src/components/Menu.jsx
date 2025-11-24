@@ -27,11 +27,12 @@ function Menu(props){
       <div>
       
       { !isMobile &&(
-      <div className="flex mt-8 h-[250px] gap-5 justify-center items-center overflow-hidden">
+      <div className="flex mt-8 h-[250px] gap-10 justify-center items-center overflow-hidden">
       {
         Category.map((data,index)=>{
           return(
-          <div key={index} className="h-[150px] w-[120px] p-2 bg-white shadow-lg rounded-lg duration-300 shadow-lg"
+          <div key={index} className="h-[150px] w-[120px] p-2 bg-white shadow-lg rounded-lg  shadow-lg transform transition-transform hover:-translate-y-2 duration-600"
+          
          onClick={()=>handleSelect(index)}
          style={{
            backgroundColor:isSelected === index ? "#BEBEBE" : "white",
@@ -49,7 +50,7 @@ function Menu(props){
       )}
       { isMobile &&(
       <div className="mt-8">
-         <p className="text-[20px] font-bold mt-5">Scroll to see more options ></p>
+         <p className="text-[20px] font-bold mt-5">Scroll to see more options </p>
       <div className=" gap-5 overflow-x-auto flex px-2 ">
       {
         Category.map((data,index)=>{
